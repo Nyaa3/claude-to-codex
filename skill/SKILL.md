@@ -39,3 +39,9 @@ When an agent contains substantial decision tables, retain them in a linked refe
 ## Check behavioral coverage
 
 For each source command or agent, map its purpose, inputs, decision cases, outputs and side effects to the converted files. Check representative cases against that mapping. Record missing behavior in CONVERSION.md even when static validation passes. Run the regression tests in tests/ when maintaining the converter.
+
+## Check permission before conversion
+
+Inspect the source license, README and component-specific notices. If the license or intended use is unclear, research the upstream repository and authoritative license terms. Determine whether private use and modification are permitted and report the evidence and source links. Check redistribution separately if requested.
+
+For missing, conflicting or restrictive terms, explain the uncertainty and ask for permission or clarification before modifying affected material. Keep third-party notices and distinguish code licenses from external service terms. Never infer permission solely from public availability. Record the decision in CONVERSION.md.
