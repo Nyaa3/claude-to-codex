@@ -1,18 +1,18 @@
 # claude-to-codex
 
-Skill Codex untuk membantu mengonversi plugin Claude Code ke struktur plugin Codex. Versi ini menyertakan evaluasi kegagalan dan panduan perbaikan berbasis bukti.
+A Codex skill for converting local Claude Code plugins into Codex plugin folders. It includes evidence-based evaluation and guidance for improving the converter when new plugin patterns expose defects.
 
-## Kemampuan
+## Features
 
-- Menginventarisasi manifest, commands, agents, skills, MCP, hooks, dan sumber pendukung.
-- Mengubah commands menjadi skills dan mengadaptasi instruksi agents.
-- Menyiapkan manifest `.codex-plugin/plugin.json` serta konfigurasi MCP yang dapat dipetakan.
-- Menulis hasil ke folder baru dan mencatat batas kompatibilitas dalam `CONVERSION.md`.
-- Memvalidasi struktur secara statis dan mengevaluasi kegagalan untuk perbaikan berikutnya.
+- Inventories manifests, commands, agents, skills, MCP configuration, hooks, and supporting files.
+- Converts commands to skills and adapts reusable agent instructions.
+- Creates .codex-plugin/plugin.json and maps supported MCP settings.
+- Writes to a new folder and documents compatibility gaps in CONVERSION.md.
+- Performs static validation and guides diagnosis and regression testing after failures.
 
-## Instalasi
+## Installation
 
-Clone repositori ini, lalu salin folder skill ke direktori skills proyek Anda. Contoh untuk Linux atau macOS dari folder proyek tujuan:
+Clone the repository and copy the skill into your target project's skills directory. On Linux or macOS, run from the target project:
 
 ```bash
 git clone https://github.com/Nyaa3/claude-to-codex.git /tmp/claude-to-codex
@@ -20,31 +20,31 @@ mkdir -p .agents/skills
 cp -R /tmp/claude-to-codex/skill .agents/skills/claude-to-codex
 ```
 
-Di Windows, salin isi folder `skill` ke `.agents/skills/claude-to-codex` dalam proyek tujuan. Mulai sesi Codex baru bila skill belum muncul.
+On Windows, copy the repository's skill folder to .agents/skills/claude-to-codex in your project. Start a new Codex session if the skill is not listed yet.
 
-## Penggunaan
+## Usage
 
-Dalam Codex, berikan path plugin sumber:
+In Codex, provide the source plugin path:
 
 ```text
-$claude-to-codex Konversi plugin ./my-claude-plugin ke Codex
+$claude-to-codex Convert ./my-claude-plugin to Codex
 ```
 
-Secara default hasil disimpan di folder saudara `my-claude-plugin-codex`. Periksa `CONVERSION.md` untuk fitur yang belum didukung dan pemeriksaan manual.
+By default, the output is a sibling folder named my-claude-plugin-codex. Review CONVERSION.md for unsupported features and manual checks.
 
-## Evaluasi dan validasi
+## Evaluation and validation
 
-Skill mengarahkan Codex untuk mendiagnosis kegagalan, memperbaiki hasil, dan menguji ulang. Saat merawat skill, perbaikan instruksi atau validator harus didukung kasus yang dapat direproduksi. Perubahan permanen memerlukan akses tulis ke skill. Skill tidak berjalan sendiri di latar belakang.
+The skill guides Codex to diagnose failures, repair the output, and rerun checks. When maintaining the skill, changes to instructions or the validator should be backed by reproducible cases. Permanent changes require write access to the skill. The skill does not run in the background.
 
-Validator dapat dijalankan dengan Python 3.9 atau lebih baru:
+Run the static validator with Python 3.9 or later:
 
 ```bash
 python3 .agents/skills/claude-to-codex/scripts/validate_plugin.py ./my-claude-plugin-codex
 ```
 
-Validasi bersifat statis. Periksa perilaku hasil konversi dan konfigurasi MCP secara manual sebelum penggunaan. Hooks dan fitur yang tidak dapat dipetakan dicatat untuk peninjauan.
+Static validation does not verify runtime behavior. Review the converted instructions and MCP configuration before use. Hooks and unsupported features are recorded for review.
 
-## Struktur
+## Structure
 
 ```text
 skill/
