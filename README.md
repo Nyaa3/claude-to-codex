@@ -55,3 +55,7 @@ skill/
 └── scripts/
     └── validate_plugin.py
 ```
+
+## Licensing
+
+Code and skill files are licensed under the [MIT License](LICENSE). The README is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [LICENSE-DOCS.md](LICENSE-DOCS.md) for attribution guidance.
