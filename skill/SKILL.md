@@ -45,3 +45,13 @@ For each source command or agent, map its purpose, inputs, decision cases, outpu
 Inspect the source license, README and component-specific notices. If the license or intended use is unclear, research the upstream repository and authoritative license terms. Determine whether private use and modification are permitted and report the evidence and source links. Check redistribution separately if requested.
 
 For missing, conflicting or restrictive terms, explain the uncertainty and ask for permission or clarification before modifying affected material. Keep third-party notices and distinguish code licenses from external service terms. Never infer permission solely from public availability. Record the decision in CONVERSION.md.
+
+## Functional equivalence is the conversion goal
+
+Aim to preserve the source plugin's observable behavior as closely as Codex permits. Do not stop at copying compatible files. Inventory each feature, trigger, inputs, outputs, state and dependencies. For each feature, prefer a documented native Codex mechanism. If none exists, evaluate a supported alternative such as a skill workflow, script invoked explicitly, or documented manual step. Explain differences in timing, automation and reliability.
+
+For lifecycle hooks, check current Codex documentation for supported events, schemas and execution context. Translate only when semantics match. Plugin hooks may require manual desktop installation and user trust review. Adapt paths and inputs to the target runtime, and do not enable unverified commands. Preserve original behavior where feasible and document gaps.
+
+Create a feature-by-feature mapping in CONVERSION.md with source behavior, target implementation, evidence, verification and status (equivalent, partial, manual or unsupported). Test representative triggers and outputs in an isolated environment when authorized and available. Static validation alone cannot establish equivalence. If runtime testing is unavailable, report that explicitly.
+
+Explore reasonable alternatives for partial features before declaring them unsupported. Stay within the user's requested scope and permissions. Never silently replace automatic behavior with manual invocation or claim exact equivalence without evidence.
