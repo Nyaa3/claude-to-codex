@@ -79,3 +79,7 @@ Compare the original and proposed output feature by feature before rewriting. Re
 ## Regression lesson
 
 A previous conversion discarded native hook registration and then introduced a replacement adapter. This lost existing host detection, configuration defaults and shared instruction handling. Inspect native support before choosing a replacement. Use this failure as a regression scenario for dual-manifest plugins, without copying private source files into the repository.
+
+## Learn from adaptive plugin architecture
+
+Read [references/cross-host-design.md](references/cross-host-design.md) when evaluating a dual-host plugin or designing a Codex adapter. Identify the shared core, host manifests, event boundaries, configuration and state before deciding what to change. Preserve native integrations and compare behavior across hosts. Record host-specific limits and unverified cases in CONVERSION.md.
