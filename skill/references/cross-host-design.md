@@ -31,3 +31,15 @@ Describe lessons as general patterns and illustrative examples. Do not name or i
 - [Claude hooks](https://code.claude.com/docs/en/hooks)
 
 Codex plugin hooks may receive CLAUDE_PLUGIN_ROOT and CLAUDE_PLUGIN_DATA compatibility aliases. Check the current documentation before treating a Claude-prefixed variable as incompatible. Static inspection alone does not establish runtime equivalence.
+
+## Shared workflows with host-specific instructions
+
+A portable skill can define a workflow's intent, prerequisites, steps and completion criteria. Keep host tool names and lifecycle details in separate reference files. The main skill can direct the agent to read the reference for its current host. Verify how the host discovers and invokes skills before relying on this entry point.
+
+A plugin may ship separate manifests while sharing the same skill tree. Inspect each manifest independently. One host may register a startup hook that loads an introductory skill while another relies on native skill discovery or a different bootstrap mechanism. An empty hook declaration is meaningful only in the context of that host's discovery rules. Do not copy startup hooks automatically.
+
+When a workflow needs delegation, map capabilities rather than tool names. Compare context inheritance, task dispatch, result delivery, follow-up and available model selection. Describe supported host operations in the host reference. Use an explicit sequential workflow when delegation is unavailable or the user chooses it, and document the loss of isolated review. Respect the current session's permissions and actual tool availability.
+
+For a multi-step workflow, preserve handoffs between design, planning, execution and review. Carry the plan path, constraints, progress and review findings across each handoff. Check that references resolve on both hosts and that the fallback maintains the required completion checks. A shared skill file alone does not guarantee identical automatic invocation.
+
+Evaluate representative cases for each host, including a simple request, a multi-step plan, unavailable delegation and a review requiring revision. Check expected inputs and outputs at each handoff. Record what was observed and what remains untested. Keep examples anonymous in public learning notes.
