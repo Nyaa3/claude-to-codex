@@ -43,3 +43,15 @@ When a workflow needs delegation, map capabilities rather than tool names. Compa
 For a multi-step workflow, preserve handoffs between design, planning, execution and review. Carry the plan path, constraints, progress and review findings across each handoff. Check that references resolve on both hosts and that the fallback maintains the required completion checks. A shared skill file alone does not guarantee identical automatic invocation.
 
 Evaluate representative cases for each host, including a simple request, a multi-step plan, unavailable delegation and a review requiring revision. Check expected inputs and outputs at each handoff. Record what was observed and what remains untested. Keep examples anonymous in public learning notes.
+
+## Generate host-specific skills from a common source
+
+When one shared skill file cannot express both hosts' contracts, consider a canonical template and a small declarative configuration per host. Keep workflow decisions in the template. Put output paths, supported frontmatter fields, tool vocabulary, resource paths, optional metadata and unsupported sections in the host configuration.
+
+Generate each host's files from the same source. For example, preserve the workflow's review criteria while replacing a host-specific delegation instruction with the target's documented dispatch and result collection steps. Where delegation is unavailable, select an explicit sequential path and record the lost isolation. Avoid blind text substitution when the underlying behavior differs.
+
+Define field handling explicitly. An allowlist can retain only supported metadata, with target-specific additions generated separately. Validate field lengths and required values against current documentation. Rewrite resource paths to the installed runtime root and verify every referenced asset exists. Keep source and generated outputs distinguishable so edits are made in the canonical source.
+
+Test the generator against each host configuration. Check valid frontmatter, unresolved placeholders, broken references, output freshness and host-specific terms that should have been adapted. Inspect representative workflow outputs and exercise the documented installation path when authorized. Report support as verified, experimental or instructions-only according to actual evidence.
+
+Keep installation scope explicit. A target-specific installation should avoid changing another host's files. Record the chosen destination and version so later updates refresh the intended installation. Check existing user-owned files before replacing anything. A plugin installer for one host can be a separate entry point from the generated skills for another host.
