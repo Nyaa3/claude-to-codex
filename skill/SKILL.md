@@ -83,3 +83,15 @@ A previous conversion discarded native hook registration and then introduced a r
 ## Learn from adaptive plugin architecture
 
 Read [references/cross-host-design.md](references/cross-host-design.md) when evaluating a dual-host plugin or designing a Codex adapter. Identify the shared core, host manifests, event boundaries, configuration and state before deciding what to change. Preserve native integrations and compare behavior across hosts. Record host-specific limits and unverified cases in CONVERSION.md.
+
+## Apply host differences to every conversion
+
+Use [the host comparison](references/mapping.md#compare-host-behavior-before-choosing-a-conversion) as a decision procedure. The goal is to infer which parts of a source plugin are portable and which need a Codex adaptation, using working dual-host plugins as evidence.
+
+1. Trace a source feature from discovery through trigger, input, logic, state and output. Inspect existing adapters and identify the boundary between shared logic and host integration.
+2. Compare Claude and Codex contracts for that feature using current official documentation and the installed target version. Check invocation, timing, argument syntax, output schema, environment, configuration and permissions as applicable.
+3. Choose an implementation for each difference. Reuse shared logic and any valid Codex adapter. Add a small Codex adapter for a demonstrated difference. Consider native alternatives for missing capabilities and record any remaining behavioral loss.
+4. Apply the chosen changes to the output and compare representative source and target cases. Include defaults, repeated events and missing configuration. Record evidence, host versions and untested behavior in CONVERSION.md.
+5. After a demonstrated conversion failure, update the comparison guidance and add a focused regression test when maintaining this repository is authorized. Do not generalize a host-specific observation without checking its scope.
+
+A dual-host example teaches a method. Its file names, environment variables and event schemas are not universal. Verify them for each plugin and host version before reuse.
