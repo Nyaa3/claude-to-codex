@@ -55,3 +55,15 @@ Define field handling explicitly. An allowlist can retain only supported metadat
 Test the generator against each host configuration. Check valid frontmatter, unresolved placeholders, broken references, output freshness and host-specific terms that should have been adapted. Inspect representative workflow outputs and exercise the documented installation path when authorized. Report support as verified, experimental or instructions-only according to actual evidence.
 
 Keep installation scope explicit. A target-specific installation should avoid changing another host's files. Record the chosen destination and version so later updates refresh the intended installation. Check existing user-owned files before replacing anything. A plugin installer for one host can be a separate entry point from the generated skills for another host.
+
+## Adapt a large skill library without duplicating its content
+
+A library may contain standalone skills, domain folders and nested plugins. Discover SKILL.md at each supported layout, record the canonical directory and category, and detect name collisions before building a target index. Keep supporting scripts, references, templates and assets with their skill.
+
+When the skill format is already compatible, reuse the canonical content. A target discovery tree can use relative directory links where the host supports them. For installation formats that do not follow links reliably, copy the resolved skill directory and its required resources. Verify that links resolve within the intended source and that copied skills remain usable outside the checkout. Do not assume a symlink works on every platform.
+
+Generate an index with each skill's name, description, category and source path. Validate that each entry resolves to a real SKILL.md, that names are unambiguous, and that no example SKILL.md inside assets is accidentally discovered as an installed skill. Compare the index with the actual tree. Report broken links, orphaned generated entries and conflicts. Only remove entries known to be owned by the generator.
+
+Offer selection by skill or category, with a dry run before installation. Large catalogs can exceed a host's available skill-description budget, so avoid installing the entire library by default. Check the current host's discovery limits and report any truncation. A marketplace package can group selected skills separately from the full library.
+
+For conversion, choose reuse, generation or adaptation per skill. Compare invocation, metadata and supporting resources before declaring compatibility. Preserve attribution and license notices. Record which skills were checked statically and which were actually loaded by each host.
