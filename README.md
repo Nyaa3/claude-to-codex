@@ -9,6 +9,7 @@ A Codex skill for converting local Claude Code plugins into Codex plugin folders
 - Creates .codex-plugin/plugin.json and maps supported MCP settings.
 - Writes to a new folder and documents compatibility gaps in CONVERSION.md.
 - Performs static validation and guides diagnosis and regression testing after failures.
+- Guides optional runtime checks, delegation alternatives, and evidence-based reporting.
 
 ## Installation
 
@@ -44,6 +45,24 @@ python3 .agents/skills/claude-to-codex/scripts/validate_plugin.py ./my-claude-pl
 
 Static validation does not verify runtime behavior. Review the converted instructions and MCP configuration before use. Hooks and unsupported features are recorded for review.
 
+## Runtime verification
+
+When authorized, test explicit and natural skill triggers in an isolated project. Check a related negative prompt and inspect actual command results. Marketplace installation and standalone skill discovery are separate checks.
+
+Codex JSONL output can be summarized with
+
+```bash
+python3 .agents/skills/claude-to-codex/scripts/summarize_runtime.py events.jsonl --skill example-skill
+```
+
+The summary reports observable signals. A successful turn alone does not establish equivalence. For custom agents, correlate child session metadata using `--child-metadata` and `--expected-role` when available. See [runtime verification](skill/references/runtime-verification.md) for limitations and alternatives. Logs may contain private information. Model runs can consume tokens.
+
+Run regression tests from the repository with
+
+```bash
+python3 -m unittest discover -s skill/tests
+```
+
 ## Structure
 
 ```text
@@ -51,9 +70,13 @@ skill/
 ├── SKILL.md
 ├── references/
 │   ├── mapping.md
-│   └── feedback.md
-└── scripts/
-    └── validate_plugin.py
+│   ├── feedback.md
+│   ├── cross-host-design.md
+│   └── runtime-verification.md
+├── scripts/
+│   ├── validate_plugin.py
+│   └── summarize_runtime.py
+└── tests/
 ```
 
 ## Licensing
