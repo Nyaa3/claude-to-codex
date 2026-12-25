@@ -35,3 +35,11 @@ Use the Codex compatibility layout with .codex-plugin/plugin.json, skills/ and o
 ```
 
 Omit mcpServers if no MCP configuration is produced. Preserve source attribution when known. Inventory hooks, scripts, settings and external dependencies. Do not automatically activate lifecycle hooks or execute code. Record unsupported features and suggested manual migration steps.
+
+## Functional alternatives
+
+Map each source capability to a Codex implementation before choosing what to omit. Check the target version's documentation for lifecycle events, input and output schemas, working directories and environment variables. A similarly named event may have different timing.
+
+For a session-start instruction, consider a supported session hook or an explicitly invoked skill. For a command, preserve arguments and expected results in a skill. For an agent, preserve its decision cases and identify any lost delegation or isolation. For MCP, preserve supported transport and configuration semantics.
+
+Record the chosen alternative and its trade-offs. When automation becomes manual, state the invocation needed. Verify representative cases against the source and record untested cases in CONVERSION.md.
