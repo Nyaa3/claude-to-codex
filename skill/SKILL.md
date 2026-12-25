@@ -90,6 +90,8 @@ A previous conversion discarded native hook registration and then introduced a r
 
 ## Learn from adaptive plugin architecture
 
+Consult [plugin fundamentals](references/plugin-fundamentals.md) for platform contracts, shared manifests, generated variants and behavior comparisons. Verify current documentation for the target version.
+
 Read [references/cross-host-design.md](references/cross-host-design.md) when evaluating a dual-host plugin or designing a Codex adapter. Identify the shared core, host manifests, event boundaries, configuration and state before deciding what to change. Preserve native integrations and compare behavior across hosts. Record host-specific limits and unverified cases in CONVERSION.md.
 
 ## Apply host differences to every conversion
