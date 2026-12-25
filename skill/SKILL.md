@@ -55,3 +55,13 @@ For lifecycle hooks, check current Codex documentation for supported events, sch
 Create a feature-by-feature mapping in CONVERSION.md with source behavior, target implementation, evidence, verification and status (equivalent, partial, manual or unsupported). Test representative triggers and outputs in an isolated environment when authorized and available. Static validation alone cannot establish equivalence. If runtime testing is unavailable, report that explicitly.
 
 Explore reasonable alternatives for partial features before declaring them unsupported. Stay within the user's requested scope and permissions. Never silently replace automatic behavior with manual invocation or claim exact equivalence without evidence.
+
+## Conversion feedback and repository maintenance
+
+After each requested conversion, compare the result with the source for functional equivalence. If a gap remains, evaluate its cause, try a documented alternative within scope, and verify the result. Record evidence, limitations and remaining work.
+
+When asked to maintain claude-to-codex, use demonstrated gaps to improve the converter's guidance, mappings or tests. Test changes before publishing. Keep source plugin content and private paths out of public commits.
+
+Before updating https://github.com/Nyaa3/claude-to-codex, verify the authenticated GitHub login and compare it with the repository's contributor list at https://github.com/Nyaa3/claude-to-codex/graphs/contributors. Require a matching account, write permission and user authorization for the update. If identity, contributor status or permission cannot be verified, do not publish. A contributor listing alone does not grant write access.
+
+After an authorized update, read back the GitHub revision and synchronize the local installed skill with that revision when write access is available. Verify the local files match. If installation or writing is blocked, report the revision and the remaining sync step. Do not claim the active skill was updated until verified.
