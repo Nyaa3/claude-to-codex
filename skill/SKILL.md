@@ -95,3 +95,7 @@ Use [the host comparison](references/mapping.md#compare-host-behavior-before-cho
 5. After a demonstrated conversion failure, update the comparison guidance and add a focused regression test when maintaining this repository is authorized. Do not generalize a host-specific observation without checking its scope.
 
 A dual-host example teaches a method. Its file names, environment variables and event schemas are not universal. Verify them for each plugin and host version before reuse.
+
+## Publish learning without identifying source plugins
+
+Generalize observations into reusable patterns and illustrative examples. Do not name or link the analyzed plugin, repository or private paths in learning notes, examples, reports or public commits. Cite official host documentation for platform contracts. Preserve required licenses and attribution for any third-party material actually reused. Keep source-specific evidence in the user's private conversion context when needed and authorized.
