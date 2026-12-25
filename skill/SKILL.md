@@ -65,3 +65,17 @@ When asked to maintain claude-to-codex, use demonstrated gaps to improve the con
 Before updating https://github.com/Nyaa3/claude-to-codex, verify the authenticated GitHub login and compare it with the repository's contributor list at https://github.com/Nyaa3/claude-to-codex/graphs/contributors. Require a matching account, write permission and user authorization for the update. If identity, contributor status or permission cannot be verified, do not publish. A contributor listing alone does not grant write access.
 
 After an authorized update, read back the GitHub revision and synchronize the local installed skill with that revision when write access is available. Verify the local files match. If installation or writing is blocked, report the revision and the remaining sync step. Do not claim the active skill was updated until verified.
+
+## Discover existing host support first
+
+Before translating, inspect all manifests, including .codex-plugin/plugin.json and .claude-plugin/plugin.json, shared skills, referenced hooks and scripts, and portability documentation. Determine whether the source already supports Codex. If it does, prefer preserving its native Codex manifest and shared implementation. Do not rebuild working functionality solely because the source also supports Claude.
+
+Trace each manifest reference to its implementation. Check host detection, environment variables, event names, input and output formats, configuration defaults and state locations. Verify current host documentation before concluding that a Claude-named variable is unsupported. A compatibility alias may be intentional. Check host-specific UI features separately from shared functionality.
+
+For example, a dual-host plugin may register the same lifecycle hooks in both manifests, select the host using its environment, and emit the appropriate hook response for each host. Preserve those paths and defaults where supported. Explain any host-only features and offer alternatives only for the gaps.
+
+Compare the original and proposed output feature by feature before rewriting. Record whether each feature was preserved, changed or unavailable and why. A passing static validator or a test of a replacement adapter does not establish equivalence. When authorized and feasible, compare representative lifecycle inputs and outputs in isolated state. Report untested runtime behavior explicitly.
+
+## Regression lesson
+
+A previous conversion discarded native hook registration and then introduced a replacement adapter. This lost existing host detection, configuration defaults and shared instruction handling. Inspect native support before choosing a replacement. Use this failure as a regression scenario for dual-manifest plugins, without copying private source files into the repository.
