@@ -30,7 +30,7 @@ Return the output path, validation result and remaining compatibility limitation
 
 ## Verify runtime behavior and alternatives
 
-When runtime testing is authorized, follow [runtime verification](references/runtime-verification.md). Test explicit and natural triggers alongside related negative prompts. Distinguish marketplace installation from standalone skill discovery. Inspect command results and actual agent role metadata where available.
+When runtime testing is authorized, follow [runtime verification](references/runtime-verification.md). Test explicit and natural triggers alongside related negative prompts. Distinguish marketplace installation from standalone skill discovery. Inspect command results and actual agent role metadata where available. If execution cannot start, follow the staged evaluation in [feedback](references/feedback.md#when-a-runtime-test-cannot-start).
 
 For each delegated task, prefer a supported custom agent, then a general subagent supplied with the role instructions, then inline execution if needed. Record the route used and losses in isolation, timing or automation. A named thread alone does not establish custom-role activation.
 
