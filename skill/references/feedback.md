@@ -21,3 +21,17 @@ Avoid accumulating plugin-specific exceptions. For an isolated unsupported featu
 Separate installation, discovery, invocation, resource execution and delegation results. A successful response can coexist with failed tool calls. Record each failure and its evidence. When a custom role is not confirmed, try the documented general-subagent or inline alternative and report the difference. See [runtime verification](runtime-verification.md).
 
 Add synthetic regression cases for failed commands and missing role metadata. Never promote a feature to equivalent solely because a model said it succeeded.
+
+## When a runtime test cannot start
+
+Separate package validation, skill selection, resource execution and workflow results. A completed model turn can contain failed commands. If a command never started, record the result as an environment failure or unknown cause, and leave the affected workflow unverified.
+
+Use this sequence for plugin evaluation.
+
+1. Check manifest paths, skill references and expected files statically.
+2. Compare the expected workflow with the source and record missing behavior.
+3. Review the test event results and identify the first failed stage. Keep environment failures separate from plugin defects.
+4. Test independent, harmless examples where available. Record the host version and which installation route was used.
+5. Resume workflow verification when a working execution environment is available. Record observed results and remaining uncertainty.
+
+A similar public report can establish that a symptom has been reported elsewhere. It does not establish a shared root cause. Avoid claiming a fix or full equivalence without a successful relevant test. Keep private paths and account details out of public learning notes.
